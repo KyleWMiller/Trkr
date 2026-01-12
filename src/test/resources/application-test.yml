@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/scanner_test
+    username: scanner
+    password: scanner
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  flyway:
+    enabled: true
+    clean-disabled: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cache:
+    type: none
+
+xrpl:
+  network:
+    url: wss://s.altnet.rippletest.net:51233
+    type: TESTNET
+
+logging:
+  level:
+    root: WARN
+    com.portfolio.scanner: DEBUG
+    org.springframework.test: INFO
+
+app:
+  jwt:
+    secret: test-secret-key-must-be-at-least-32-characters-long
+    expiration-ms: 86400000

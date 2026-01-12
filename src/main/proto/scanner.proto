@@ -1,0 +1,153 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.portfolio.scanner.grpc";
+option java_outer_classname = "ScannerProto";
+
+package scanner;
+
+// Transaction Service
+service TransactionService {
+    rpc GetTransaction(GetTransactionRequest) returns (TransactionResponse);
+    rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+    rpc GetTransactionsByAccount(GetTransactionsByAccountRequest) returns (ListTransactionsResponse);
+    rpc StreamTransactions(StreamTransactionsRequest) returns (stream TransactionResponse);
+}
+
+// Account Service
+service AccountService {
+    rpc GetAccount(GetAccountRequest) returns (AccountResponse);
+    rpc GetBalance(GetBalanceRequest) returns (BalanceResponse);
+    rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+}
+
+// Ledger Service
+service LedgerService {
+    rpc GetLedger(GetLedgerRequest) returns (LedgerResponse);
+    rpc GetLatestLedger(GetLatestLedgerRequest) returns (LedgerResponse);
+    rpc StreamLedgers(StreamLedgersRequest) returns (stream LedgerResponse);
+}
+
+// Transaction messages
+message GetTransactionRequest {
+    string hash = 1;
+}
+
+message ListTransactionsRequest {
+    int32 page = 1;
+    int32 size = 2;
+    string sort_by = 3;
+    string sort_direction = 4;
+    optional string transaction_type = 5;
+    optional string status = 6;
+}
+
+message GetTransactionsByAccountRequest {
+    string address = 1;
+    int32 page = 2;
+    int32 size = 3;
+}
+
+message StreamTransactionsRequest {
+    repeated string account_addresses = 1;
+    repeated string transaction_types = 2;
+}
+
+message TransactionResponse {
+    int64 id = 1;
+    string hash = 2;
+    string transaction_type = 3;
+    string status = 4;
+    string account_address = 5;
+    optional string destination_address = 6;
+    string amount = 7;
+    string fee = 8;
+    string currency = 9;
+    optional string issuer = 10;
+    int64 sequence = 11;
+    int64 ledger_index = 12;
+    optional int64 source_tag = 13;
+    optional int64 destination_tag = 14;
+    string result_code = 15;
+    int64 close_time = 16;
+    int64 created_at = 17;
+}
+
+message ListTransactionsResponse {
+    repeated TransactionResponse transactions = 1;
+    int32 page = 2;
+    int32 size = 3;
+    int64 total_elements = 4;
+    int32 total_pages = 5;
+}
+
+// Account messages
+message GetAccountRequest {
+    string address = 1;
+}
+
+message GetBalanceRequest {
+    string address = 1;
+}
+
+message ListAccountsRequest {
+    int32 page = 1;
+    int32 size = 2;
+    string sort_by = 3;
+    string sort_direction = 4;
+}
+
+message AccountResponse {
+    int64 id = 1;
+    string address = 2;
+    string balance = 3;
+    int64 sequence = 4;
+    int32 owner_count = 5;
+    int64 first_seen_ledger = 6;
+    int64 last_updated_ledger = 7;
+    int64 created_at = 8;
+    int64 updated_at = 9;
+}
+
+message BalanceResponse {
+    string address = 1;
+    string balance = 2;
+    string currency = 3;
+    int64 last_updated_ledger = 4;
+    int64 updated_at = 5;
+}
+
+message ListAccountsResponse {
+    repeated AccountResponse accounts = 1;
+    int32 page = 2;
+    int32 size = 3;
+    int64 total_elements = 4;
+    int32 total_pages = 5;
+}
+
+// Ledger messages
+message GetLedgerRequest {
+    oneof identifier {
+        int64 ledger_index = 1;
+        string ledger_hash = 2;
+    }
+}
+
+message GetLatestLedgerRequest {}
+
+message StreamLedgersRequest {
+    optional int64 from_ledger_index = 1;
+}
+
+message LedgerResponse {
+    int64 id = 1;
+    int64 ledger_index = 2;
+    string ledger_hash = 3;
+    string parent_hash = 4;
+    int64 close_time = 5;
+    int32 close_time_resolution = 6;
+    string total_coins = 7;
+    int32 transaction_count = 8;
+    int32 account_count = 9;
+    int64 created_at = 10;
+}

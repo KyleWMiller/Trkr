@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.portfolio.scanner: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# Development-specific XRPL settings
+xrpl:
+  network:
+    url: wss://s.altnet.rippletest.net:51233
+    type: TESTNET

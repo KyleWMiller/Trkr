@@ -1,0 +1,16 @@
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    com.portfolio.scanner: INFO
+  pattern:
+    console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss.SSS}","level":"%level","traceId":"%X{traceId:-}","service":"${spring.application.name}","logger":"%logger{36}","message":"%msg"}%n'
+
+# Production XRPL settings - Mainnet
+xrpl:
+  network:
+    url: ${XRPL_URL:wss://xrplcluster.com}
+    type: MAINNET
